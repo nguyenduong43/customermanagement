@@ -28,7 +28,7 @@ public class CustomerController {
         if (customer==null){
             return new ModelAndView("redirect:/customers");
         }
-        modelAndView.addObject("customers", customer);
+        modelAndView.addObject("customer", customer);
         return modelAndView;
     }
     @PostMapping("/update")
