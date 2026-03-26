@@ -1,19 +1,34 @@
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <html>
 <head>
     <title>Customers List</title>
     <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f8f8; }
+        h1 { color: #333; }
         table {
-            border: 1px solid #000;
+            width: 80%;
             border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: #fff;
         }
-
         th, td {
-            border: 1px dotted #555;
-            padding: 8px;
+            border: 1px solid #ddd;
+            padding: 10px;
             text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -21,7 +36,6 @@
 <h1>Customers List</h1>
 <p>There are ${customers.size()} customer(s) in list.</p>
 <table>
-    <caption>Customers List</caption>
     <thead>
     <tr>
         <th>Id</th>
@@ -31,13 +45,13 @@
     </tr>
     </thead>
     <tbody>
-    <c:forEach items="${customers}" var="c">
+    <c:forEach var="c" items="${customers}">
         <tr>
             <td>
                 <c:out value="${c.id}"/>
             </td>
             <td>
-                <a href="${pageContext.request.contextPath}/customers/detail?id=${c.id}">${c.name}</a>
+                <a href="${pageContext.request.contextPath}/customers/${c.id}">${c.name}</a>
             </td>
             <td>
                 <c:out value="${c.email}"/>

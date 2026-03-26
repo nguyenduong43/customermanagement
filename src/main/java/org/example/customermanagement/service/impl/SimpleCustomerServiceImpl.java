@@ -2,21 +2,22 @@ package org.example.customermanagement.service.impl;
 
 import org.example.customermanagement.model.Customer;
 import org.example.customermanagement.service.CustomerService;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
+@Service
 public class SimpleCustomerServiceImpl implements CustomerService {
-   private static Map<Integer, Customer> customers;
+   private static Map<Long, Customer> customers;
    static {
         customers = new HashMap<>();
-       customers.put(1, new Customer(1, "Nguyen Khac Nhat", "nhat@codegym.vn", "Ha Noi"));
-       customers.put(2, new Customer(2, "Dang Huy Hoa", "hoa.dang@codegym.vn", "Da Nang"));
-       customers.put(3, new Customer(3, "Le Thi Chau", "chau.le@codegym.vn", "Ha Noi"));
-       customers.put(4, new Customer(4, "Nguyen Thuy Duong", "duong.nguyen@codegym.vn", "Sai Gon"));
-       customers.put(5, new Customer(5, "CodeGym", "codegym@codegym.vn", "Viet Nam"));
+       customers.put(1L, new Customer(1L, "Nguyen Khac Nhat", "nhat@codegym.vn", "Ha Noi"));
+       customers.put(2L, new Customer(2L, "Dang Huy Hoa", "hoa.dang@codegym.vn", "Da Nang"));
+       customers.put(3L, new Customer(3L, "Le Thi Chau", "chau.le@codegym.vn", "Ha Noi"));
+       customers.put(4L, new Customer(4L, "Nguyen Thuy Duong", "duong.nguyen@codegym.vn", "Sai Gon"));
+       customers.put(5L, new Customer(5L, "CodeGym", "codegym@codegym.vn", "Viet Nam"));
     }
     @Override
     public List<Customer> findAll() {
@@ -24,7 +25,12 @@ public class SimpleCustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public Customer findById(int id) {
+    public Customer findById(Long id) {
         return customers.get(id);
+    }
+
+    @Override
+    public void save(Customer customer) {
+        customers.put(customer.getId(), customer);
     }
 }
